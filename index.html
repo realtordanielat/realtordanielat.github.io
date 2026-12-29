@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Soy Daniela Travieso. Ayudo a familias que compran por primera vez o se mudan a Central Florida, con números claros y mi acompañamiento en cada paso."
+    />
+    <link rel="icon" href="data:," />
+    <title>Daniela Travieso — Central Florida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Josefin+Sans:wght@400;500;600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --taupe: #93857a;
+        --sand: #e6dfd8;
+        --stone: #646059;
+        --ink: #2e2a26;
+        --bg: #f5f5f5;
+        --bg-warm: #f7f5f3;
+        --white: #ffffff;
+        --heading: #5f574f;
+        --body-text: #45403b;
+        --header-height: 56px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        padding-top: var(--header-height);
+        background: var(--bg);
+        color: var(--body-text);
+        font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* ---------- Cabecera taupe fija ---------- */
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 10;
+        height: var(--header-height);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 clamp(1.25rem, 4vw, 3rem);
+        background: var(--taupe);
+      }
+
+      .monogram {
+        font-family: "Great Vibes", "Playfair Display", serif;
+        font-size: 2.1rem;
+        line-height: 1;
+        color: var(--white);
+        transform: translateY(2px);
+      }
+
+      .header-name {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.05rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--white);
+        white-space: nowrap;
+      }
+
+      /* ---------- Estructura ---------- */
+      .page {
+        display: grid;
+        grid-template-areas:
+          "content"
+          "photo";
+      }
+
+      .content {
+        grid-area: content;
+        padding: clamp(2.75rem, 9vw, 4rem) clamp(1.5rem, 6vw, 2rem)
+          clamp(3rem, 10vw, 4rem);
+      }
+
+      .content-inner {
+        max-width: 38rem;
+      }
+
+      /* ---------- Titular y presentación ---------- */
+      h1 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(2.5rem, 11vw, 2.85rem);
+        font-weight: 500;
+        line-height: 1.15;
+        color: var(--heading);
+        text-wrap: balance;
+      }
+
+      h1 .accent {
+        font-style: italic;
+        color: var(--taupe);
+      }
+
+      .intro {
+        margin: 1.75rem 0 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.3rem;
+        font-weight: 400;
+        line-height: 1.6;
+        color: var(--body-text);
+      }
+
+      .intro strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* ---------- Qué incluye ---------- */
+      .includes {
+        margin-top: clamp(2.75rem, 9vw, 3.75rem);
+      }
+
+      h2 {
+        margin: 0 0 1.4rem;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.85rem;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--heading);
+      }
+
+      .includes ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 1.05rem;
+      }
+
+      .includes li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        font-size: 1.0625rem;
+        font-weight: 400;
+        line-height: 1.55;
+        color: var(--body-text);
+      }
+
+      .includes .check {
+        flex: none;
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.55;
+        color: var(--taupe);
+      }
+
+      /* ---------- Precio y botón ---------- */
+      .closing {
+        margin-top: clamp(2.75rem, 9vw, 3.75rem);
+      }
+
+      .price {
+        margin: 0;
+        max-width: 34rem;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        color: var(--body-text);
+      }
+
+      .price strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 58px;
+        margin-top: 2rem;
+        padding: 0.9rem 1rem;
+        border-radius: 6px;
+        background: var(--stone);
+        color: var(--white);
+        font-family: "Josefin Sans", "Montserrat", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        line-height: 1.35;
+        text-align: center;
+        text-transform: uppercase;
+        white-space: nowrap;
+        text-decoration: none;
+        transition: background-color 160ms ease;
+      }
+
+      .cta:hover {
+        background: #4f4b46;
+      }
+
+      .cta:focus-visible {
+        outline: 3px solid var(--taupe);
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cta {
+          transition: none;
+        }
+      }
+
+      /* ---------- Foto ---------- */
+      .photo {
+        grid-area: photo;
+        margin: 0;
+      }
+
+      .photo img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: 50% 28%;
+        background: var(--sand);
+      }
+
+      /* ---------- Pantalla ancha: texto izquierda, foto derecha ---------- */
+      @media (min-width: 960px) {
+        .page {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+          grid-template-areas: "content photo";
+          align-items: start;
+        }
+
+        .content {
+          padding: clamp(4rem, 9vh, 6rem) clamp(2.5rem, 5vw, 5rem)
+            clamp(4rem, 9vh, 6rem) clamp(3rem, 7vw, 7.5rem);
+        }
+
+        h1 {
+          font-size: clamp(3.6rem, 5vw, 4.5rem);
+        }
+
+        .intro {
+          margin-top: 2.25rem;
+          font-size: 1.45rem;
+        }
+
+        .includes li {
+          font-size: 1.125rem;
+        }
+
+        .cta {
+          width: 346px;
+          max-width: 100%;
+          min-height: 54px;
+        }
+
+        .photo {
+          position: sticky;
+          top: var(--header-height);
+          height: calc(100vh - var(--header-height));
+          height: calc(100svh - var(--header-height));
+        }
+
+        .photo img {
+          width: 100%;
+          height: 100%;
+          aspect-ratio: auto;
+          object-position: 50% 26%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <span class="monogram" aria-hidden="true">d</span>
+      <span class="header-name">Daniela Travieso</span>
+    </header>
+
+    <main class="page">
+      <div class="content">
+        <div class="content-inner">
+          <section aria-labelledby="titular">
+            <h1 id="titular">
+              Consigue la casa que necesitas para crecer tu patrimonio en
+              <span class="accent">Central Florida.</span>
+            </h1>
+
+            <p class="intro">
+              <strong>Soy Daniela Travieso.</strong> Ayudo a familias que
+              compran por primera vez o se mudan a Central Florida. Te explico
+              los números con claridad. Tú tomas las decisiones.
+            </p>
+          </section>
+
+          <section class="includes" aria-labelledby="que-incluye">
+            <h2 id="que-incluye">Qué incluye</h2>
+            <ul>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>Revisar si calificas y cuánto necesitas.</span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>
+                  Comparar zonas según lo que necesitas y lo que quieres.
+                </span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>Acompañamiento en búsqueda, oferta y negociación.</span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>
+                  Coordinación de inspección, avalúo, financiamiento y cierre.
+                </span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="closing" aria-labelledby="precio">
+            <h2 id="precio">Precio</h2>
+            <p class="price">
+              <strong>Consulta gratuita.</strong> Mi comisión es totalmente
+              negociable caso por caso y se acuerda antes de representarte.
+            </p>
+            <a
+              class="cta"
+              href="https://wa.me/14077564131?text=Hola%20Daniela%2C%20quiero%20agendar%20mi%20consulta%20gratuita"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Agenda tu consulta gratuita
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <figure class="photo">
+        <img
+          src="assets/daniela-travieso.jpg"
+          alt="Daniela Travieso sonriendo, sentada en un sofá blanco"
+          width="2730"
+          height="4095"
+        />
+      </figure>
+    </main>
+  </body>
+</html>
